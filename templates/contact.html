@@ -1,0 +1,117 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>AthlonGroup — Texnologik musobaqalar va tadbirlar O'zbekistonda</title>
+
+    <meta name="description"
+        content="AthlonGroup — O'zbekistonda yirik texnologik musobaqalar va tadbirlar tashkilotchisi. Yoshlar uchun bilim, ko'nikma va networking imkoniyatlarini yaratamiz.">
+
+    <meta name="keywords"
+        content="AthlonGroup, texnologik tadbirlar, O'zbekistonda musobaqalar, yoshlar uchun tadbirlar, IT bellashuvlar, networking, bilim rivojlantirish, professional tadbirlar">
+
+    <meta name="author" content="AthlonGroup">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Language" content="uz">
+
+    <meta property="og:title" content="AthlonGroup — O'zbekistonda texnologik musobaqalar">
+    <meta property="og:description"
+        content="Yoshlar uchun bilim va ko'nikmalarni rivojlantiruvchi professional tadbirlar va musobaqalar.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourdomain.uz">
+    <meta property="og:image" content="https://yourdomain.uz/og-image.jpg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AthlonGroup — Texnologik musobaqalar O'zbekistonda">
+    <meta name="twitter:description" content="Yoshlar uchun IT tadbirlar, musobaqalar va networking imkoniyatlari.">
+    <meta name="twitter:image" content="https://yourdomain.uz/og-image.jpg">
+    <link rel="icon" href="{% static "./img/favicon.svg" %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="{% static "./css/index.min.css" %}">
+    <link rel="stylesheet" href="{% static "./css/style.css" %}">
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <a href="{% url "main:home" %}">
+                    <img class="header__content__logo" src="{% static "./img/site_logo.svg" %}" alt="site_logo.svg">
+                </a>
+                <div class="header__content__right">
+                    <ul class="header__content__right__list">
+                        <li class="header__content__right__list__item"><a href="{% url "main:home" %}">Bosh sahifa</a></li>
+                        <li class="header__content__right__list__item"><a href="{% url "main:about" %}">Biz haqimizda</a></li>
+                        <li class="header__content__right__list__item"><a href="{% url 'main:all_events' %}">Tadbirlarimiz</a></li>
+                        <li class="header__content__right__list__item"><a href="{% url 'main:team' %}">Jamoa</a></li>
+                        <li class="header__content__right__list__item"><a href="{% url 'main:register' %}">Aloqa</a></li>
+                    </ul>
+                    <div class="header__content__right__bars">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section class="contact_page">
+            <div class="container">
+                <div class="contact_page__content">
+                    <p class="contact_page__content__title">Biz bilan bog'laning</p>
+                    <p class="contact_page__content__desc">Har qanday savol yoki tushunarsiz jihatlar bo'yicha biz bilan
+                        bog'laning — jamoamiz sizga mamnuniyat bilan yordam beradi.</p>
+                    
+                        <form method="POST" action="{% url 'main:register' %}" class="contact_page__content__form">
+                            {% csrf_token %}
+                            <p class="contact_page__content__form__title">Biz bilan bo'glaning</p>
+                        
+                            <div class="contact_page__content__form__name">
+                                <label for="{{ form.full_name.id_for_label }}">Ism *</label><br>
+                                {{ form.full_name }}
+                            </div>
+                        
+                            <div class="contact_page__content__form__email">
+                                <label for="{{ form.telegram_username.id_for_label }}">Telegram username *</label><br>
+                                {{ form.telegram_username }}
+                            </div>
+                        
+                            <div class="contact_page__content__form__textarea">
+                                <label for="{{ form.description.id_for_label }}">Xabar *</label><br>
+                                {{ form.description }}
+                            </div>
+                        
+                            <button type="submit">Yuborish</button>
+                        </form>
+                        
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__content__top">
+                    <img src="{% static "./img/site_logo_white.svg" %}" alt="site_logo_white.svg">
+                </div>
+                <div class="footer__content__line"></div>
+                <div class="footer__content__middle">
+                    <a href="{% url "main:about" %}">Biz haqimizda</a>
+                    <a href="{% url "main:all_events" %}">Tadbirlar</a>
+                    <a href="{% url "main:team" %}">Jamoa</a>
+                    <a href="{% url "main:register" %}">Aloqa</a>
+                </div>
+                <div class="footer__content__smallLine"></div>
+                <div class="footer__content__bottom">© 2025 Athlon Group. Made with ❤️️️</div>
+            </div>
+        </div>
+    </footer>
+    <script src="{% static "./js/swiper.js" %}"></script>
+    <script src="{% static "./js/base.js" %}"></script>
+</body>
+
+</html>
